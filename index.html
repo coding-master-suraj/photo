@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>custom Studio plus</title>
+    <title>my photo studio</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -49,8 +49,8 @@
 
     <div class="max-w-xl mx-auto space-y-6">
         <header class="text-center py-2 relative">
-            <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">Custom Studio Plus</h1>
-            <p class="text-slate-400 mt-1 text-xs">Premium Media Engine & Multi-Gesture Workspace</p>
+            <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">My Photo Studio</h1>
+            
             <button id="lockIndicatorBtn" class="absolute right-0 top-2 bg-slate-900/60 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5 text-rose-400 cursor-pointer">
                 <i id="lockIcon" class="fa-solid fa-lock"></i> <span id="lockStatusText">System Locked</span>
             </button>
@@ -68,8 +68,8 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5 shadow-2xl space-y-6">
-            <!-- UPLOAD ZONE -->
-            <div>
+            <!-- UPLOAD ZONE: hidden until password is verified -->
+            <div id="uploaderPanel" class="hidden">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Studio Uploader</label>
                 <div id="dropZone" class="upload-zone disabled-zone border-2 border-dashed border-slate-700 rounded-xl p-6 text-center transition-all duration-300 bg-slate-900/50">
                     <input type="file" id="fileInput" multiple accept="image/*" class="hidden" disabled>
@@ -172,6 +172,7 @@
         const dropZoneContent = document.getElementById('dropZoneContent');
         
         const loginPanel = document.getElementById('loginPanel');
+        const uploaderPanel = document.getElementById('uploaderPanel');
         const passcodeInp = document.getElementById('passcodeInput');
         const loginBtn = document.getElementById('loginBtn');
         const loginBtnText = document.getElementById('loginBtnText');
@@ -221,6 +222,7 @@
                 if (response && response.status === "SUCCESS") {
                     userToken = val; isAuthorized = true;
                     loginPanel.classList.add('hidden');
+                    uploaderPanel.classList.remove('hidden');
                     lockIndicatorBtn.className = "absolute right-0 top-2 bg-slate-900/60 hover:bg-slate-800 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5 text-emerald-400 cursor-pointer";
                     lockIcon.className = "fa-solid fa-lock-open"; lockStatusText.innerText = "Unlocked";
                     dropZone.classList.remove('disabled-zone'); dropZone.classList.add('cursor-pointer'); fileInput.disabled = false;
